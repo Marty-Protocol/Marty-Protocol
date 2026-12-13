@@ -171,6 +171,13 @@ export interface CascadeRevocationOperation {
   updated_at?: string;
 }
 
+/** Explicit X.509 handling owned by a TrustProfile. This is not a trust store or an independent runtime configuration. All choices are required; consumers MUST reject unknown fields and unsupported values. */
+export interface CertificatePolicy {
+  trust_anchor_validity: 'SUPPLIED_ONLY' | 'ALWAYS';
+  trust_anchor_constraints: 'SUPPLIED_ONLY' | 'ALWAYS';
+  direct_pin_self_signature: 'REQUIRE' | 'NOT_REQUIRED';
+}
+
 /** A privacy-safe, recoverable reason that an approved application cannot yet produce a credential offer. */
 export interface ClaimBlocker {
   code: string;
@@ -1140,6 +1147,12 @@ export interface TrustProfile {
   trust_purposes?: string[];
   trust_sources: Record<string, unknown>[];
   allowed_algorithms: string[];
+  min_key_size_rsa?: number;
+  min_key_size_ec?: number;
+  require_key_usage?: boolean;
+  max_chain_depth?: number;
+  allow_self_signed?: boolean;
+  certificate_policy?: CertificatePolicy;
   revocation_policy?: Record<string, unknown>;
   revocation_services?: Record<string, unknown>;
   time_policy?: Record<string, unknown>;
