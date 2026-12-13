@@ -429,6 +429,8 @@ Org-scoped DID resolution is fail-closed by default. A verifier MUST NOT accept 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
 | `clock_skew_seconds` | integer | 300 | Allowed clock skew |
+| `require_not_before` | boolean | true | Require an authenticated credential validity start |
+| `require_expiration` | boolean | true | Require an authenticated credential expiry |
 | `max_credential_age_seconds` | integer | null | Maximum credential age (null = no limit) |
 | `require_freshness` | boolean | false | Reject credentials not issued within freshness window |
 | `freshness_window_seconds` | integer | null | If `require_freshness`, credentials older than this are rejected |

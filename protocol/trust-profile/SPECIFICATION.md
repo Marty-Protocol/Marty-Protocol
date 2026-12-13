@@ -99,9 +99,17 @@ silently treating the profile as unrestricted.
 | Property | Type | Default | Constraint |
 |----------|------|---------|------------|
 | `clock_skew_seconds` | integer | 300 | 0–3600 |
+| `require_not_before` | boolean | true | Require an authenticated credential validity start |
+| `require_expiration` | boolean | true | Require an authenticated credential expiry |
 | `max_credential_age_seconds` | integer | null | Positive or null |
 | `require_freshness` | boolean | false | |
 | `freshness_window_seconds` | integer | null | Must be set when `require_freshness` is true |
+
+Credential validity and issuance claims MUST be authenticated by the credential's
+native signature. Certificate validity MUST NOT substitute for these claims.
+Setting a presence requirement to `false` does not disable checking a bound that
+is present. A format adapter that cannot establish a required claim MUST return
+an unsupported-policy error; it MUST NOT report the requirement as satisfied.
 
 ## Machine and attestation trust purposes
 

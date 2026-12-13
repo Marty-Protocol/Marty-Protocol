@@ -232,6 +232,8 @@
       "additionalProperties": false,
       "properties": {
         "clock_skew_seconds": {"type": "integer", "minimum": 0, "maximum": 3600, "default": 300},
+        "require_not_before": {"type": "boolean", "default": true, "description": "Require an authenticated credential validity start. Does not disable validation of any present bound."},
+        "require_expiration": {"type": "boolean", "default": true, "description": "Require an authenticated credential expiry. Certificate validity is not a substitute for credential validity."},
         "max_credential_age_seconds": {"type": ["integer", "null"], "minimum": 1},
         "require_freshness": {"type": "boolean", "default": false},
         "freshness_window_seconds": {"type": ["integer", "null"], "minimum": 1}

@@ -39,6 +39,20 @@ def test_named_certificate_fields_are_part_of_the_existing_trust_profile() -> No
     validate_instance(SCHEMA, profile())
 
 
+def test_credential_time_presence_is_explicit_and_closed() -> None:
+    candidate = profile()
+    candidate["time_policy"] = {
+        "clock_skew_seconds": 30,
+        "require_not_before": False,
+        "require_expiration": False,
+        "require_freshness": False,
+    }
+    validate_instance(SCHEMA, candidate)
+    candidate["time_policy"]["require_expiration"] = "false"
+    with pytest.raises(ValidationError):
+        validate_instance(SCHEMA, candidate)
+
+
 @pytest.mark.parametrize("field", POLICY)
 def test_each_certificate_policy_choice_must_be_explicit(field: str) -> None:
     candidate = profile()
