@@ -153,6 +153,41 @@
       },
       "uniqueItems": true
     },
+    "min_key_size_rsa": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 2048,
+      "description": "Minimum RSA modulus size in bits for every certificate key in the selected path, including the target and configured trust anchor."
+    },
+    "min_key_size_ec": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 256,
+      "description": "Minimum named-curve size in bits for every EC or EdDSA certificate key in the selected path, including the target and configured trust anchor. Unsupported or unrecognized curves MUST fail validation."
+    },
+    "require_key_usage": {
+      "type": "boolean",
+      "default": true,
+      "description": "Require the KeyUsage extension on CA certificates. false permits only its absence: a present malformed extension or one without keyCertSign MUST still fail. Required document-signer digitalSignature usage is unchanged."
+    },
+    "max_chain_depth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 255,
+      "default": 5,
+      "description": "Maximum number of certificates in the selected path, counting the target, intermediates, and configured anchor even when the presenter omits that anchor. A target identical to its configured anchor is counted once."
+    },
+    "allow_self_signed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Permit a self-issued target certificate to be considered for validation. This does not establish trust, create an anchor, skip a required signature check, or allow a credential-supplied root."
+    },
+    "certificate_policy": {
+      "$ref": "certificate-policy.json",
+      "description": "Explicit certificate pin and trust-anchor handling. Required before this profile can govern X.509 verification; omission is retained only for profiles that do not perform certificate validation."
+    },
     "revocation_policy": {
       "type": "object",
       "description": "Revocation checking configuration",
@@ -201,7 +236,7 @@
         "require_freshness": {"type": "boolean", "default": false},
         "freshness_window_seconds": {"type": ["integer", "null"], "minimum": 1}
       },
-      "if": {"properties": {"require_freshness": {"const": true}}},
+      "if": {"required": ["require_freshness"], "properties": {"require_freshness": {"const": true}}},
       "then": {"required": ["freshness_window_seconds"], "properties": {"freshness_window_seconds": {"type": "integer"}}}
     },
     "supported_formats": {
@@ -284,6 +319,12 @@
     "updated_at": {"type": "string", "format": "date-time"}
   },
   "allOf": [
+    {
+      "if": {"required": ["certificate_policy"]},
+      "then": {
+        "required": ["min_key_size_rsa", "min_key_size_ec", "require_key_usage", "max_chain_depth", "allow_self_signed"]
+      }
+    },
     {
       "if": {
         "anyOf": [
