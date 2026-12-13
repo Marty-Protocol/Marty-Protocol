@@ -1,0 +1,6 @@
+{
+  "error_type": "MINIMUM",
+  "field_path": "/max_chain_depth",
+  "pointer": "/max_chain_depth",
+  "spec_reference": "protocol/trust-profile/SPECIFICATION.md#certificate-validation"
+}
