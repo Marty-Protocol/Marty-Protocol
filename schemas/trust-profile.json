@@ -43,6 +43,7 @@
         "additionalProperties": false,
         "properties": {
           "source_type": {"type": "string", "enum": ["TRUST_LIST", "PINNED_ISSUER", "ROOT_CA", "PKD_URL"]},
+          "enabled": {"type": "boolean", "default": true, "description": "Disabled sources remain stored configuration but confer no trust authority."},
           "url": {
             "type": "string",
             "format": "uri",

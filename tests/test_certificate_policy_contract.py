@@ -39,6 +39,15 @@ def test_named_certificate_fields_are_part_of_the_existing_trust_profile() -> No
     validate_instance(SCHEMA, profile())
 
 
+def test_disabled_source_is_preserved_as_explicit_configuration() -> None:
+    candidate = profile()
+    candidate["trust_sources"][0]["enabled"] = False
+    validate_instance(SCHEMA, candidate)
+    candidate["trust_sources"][0]["enabled"] = "false"
+    with pytest.raises(ValidationError):
+        validate_instance(SCHEMA, candidate)
+
+
 def test_credential_time_presence_is_explicit_and_closed() -> None:
     candidate = profile()
     candidate["time_policy"] = {

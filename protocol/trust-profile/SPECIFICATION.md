@@ -58,6 +58,7 @@ A Trust Profile defines **who is trusted** and **how cryptographic validation oc
 | Property | Type | Required | Constraint |
 |----------|------|----------|------------|
 | `source_type` | TrustSourceType | Yes | From `trust-source-types` enum |
+| `enabled` | boolean | No | Default `true`; a disabled source confers no authority |
 | `url` | string | Conditional | HTTPS URI; required for `TRUST_LIST` and `PKD_URL`, and MAY be used as a pinned issuer URL for web-native badge issuers |
 | `certificate_pem` | string | Conditional | PEM-encoded cert; required for `ROOT_CA` and `PINNED_ISSUER` when no URL |
 | `issuer_did` | string | Conditional | DID URI; required for DID-based trust |
