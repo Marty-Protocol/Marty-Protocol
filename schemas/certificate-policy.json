@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/marty-protocol/marty-protocol/main/schemas/certificate-policy.json",
+  "title": "CertificatePolicy",
+  "description": "Explicit X.509 handling owned by a TrustProfile. This is not a trust store or an independent runtime configuration. All choices are required; consumers MUST reject unknown fields and unsupported values.",
+  "type": "object",
+  "required": ["trust_anchor_validity", "trust_anchor_constraints", "direct_pin_self_signature"],
+  "additionalProperties": false,
+  "properties": {
+    "trust_anchor_validity": {
+      "type": "string",
+      "enum": ["SUPPLIED_ONLY", "ALWAYS"],
+      "description": "SUPPLIED_ONLY checks the configured anchor's certificate validity when that certificate is also supplied in the presented path. ALWAYS checks it even when the presenter omits it. Neither choice disables validity checks on target or intermediate certificates."
+    },
+    "trust_anchor_constraints": {
+      "type": "string",
+      "enum": ["SUPPLIED_ONLY", "ALWAYS"],
+      "description": "SUPPLIED_ONLY enforces certificate-form anchor constraints when the anchor is also supplied in the presented path. ALWAYS enforces them when the presenter omits it too. This does not relax target/intermediate constraints, malformed extension rejection, or the selected path depth and key-size limits."
+    },
+    "direct_pin_self_signature": {
+      "type": "string",
+      "enum": ["REQUIRE", "NOT_REQUIRED"],
+      "description": "REQUIRE verifies a directly pinned target certificate's self-signature. NOT_REQUIRED establishes pin identity by exact certificate DER equality without requiring a self-signature. Credential/document signatures, target validity, key usage, algorithm/key-size policy, and configured revocation requirements remain mandatory."
+    }
+  }
+}

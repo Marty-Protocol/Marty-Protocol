@@ -1,0 +1,6 @@
+{
+  "error_type": "REQUIRED_PROPERTY",
+  "field_path": "/certificate_policy/direct_pin_self_signature",
+  "pointer": "/certificate_policy/direct_pin_self_signature",
+  "spec_reference": "protocol/trust-profile/SPECIFICATION.md#certificate-validation"
+}

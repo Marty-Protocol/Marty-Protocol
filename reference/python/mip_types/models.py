@@ -198,6 +198,16 @@ operations."""
     updated_at: datetime | None = None
 
 
+class CertificatePolicy(BaseModel):
+    """Explicit X.509 handling owned by a TrustProfile. This is not a trust store or an
+independent runtime configuration. All choices are required; consumers MUST reject
+unknown fields and unsupported values."""
+
+    trust_anchor_validity: Literal["SUPPLIED_ONLY", "ALWAYS"]
+    trust_anchor_constraints: Literal["SUPPLIED_ONLY", "ALWAYS"]
+    direct_pin_self_signature: Literal["REQUIRE", "NOT_REQUIRED"]
+
+
 class ClaimBlocker(BaseModel):
     """A privacy-safe, recoverable reason that an approved application cannot yet produce a
 credential offer."""
@@ -1302,6 +1312,12 @@ OrganizationTrustProfile."""
     trust_purposes: list[str] | None = None
     trust_sources: list[dict[str, Any]]
     allowed_algorithms: list[str]
+    min_key_size_rsa: int | None = None
+    min_key_size_ec: int | None = None
+    require_key_usage: bool | None = None
+    max_chain_depth: int | None = None
+    allow_self_signed: bool | None = None
+    certificate_policy: CertificatePolicy | None = None
     revocation_policy: dict[str, Any] | None = None
     revocation_services: dict[str, Any] | None = None
     time_policy: dict[str, Any] | None = None
@@ -1562,6 +1578,7 @@ ApplicationTemplate.model_rebuild()
 AuthorizationDecisionReceipt.model_rebuild()
 BiometricEnrollment.model_rebuild()
 CascadeRevocationOperation.model_rebuild()
+CertificatePolicy.model_rebuild()
 ClaimBlocker.model_rebuild()
 ComplianceProfile.model_rebuild()
 CredentialRenewalOfferResponse.model_rebuild()

@@ -214,6 +214,16 @@ pub struct CascadeRevocationOperation {
     pub updated_at: Option<String>,
 }
 
+/// Explicit X.509 handling owned by a TrustProfile. This is not a trust store or an
+/// independent runtime configuration. All choices are required; consumers MUST reject
+/// unknown fields and unsupported values.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CertificatePolicy {
+    pub trust_anchor_validity: String,
+    pub trust_anchor_constraints: String,
+    pub direct_pin_self_signature: String,
+}
+
 /// A privacy-safe, recoverable reason that an approved application cannot yet produce a
 /// credential offer.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -1721,6 +1731,18 @@ pub struct TrustProfile {
     pub trust_purposes: Option<Vec<String>>,
     pub trust_sources: Vec<serde_json::Value>,
     pub allowed_algorithms: Vec<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub min_key_size_rsa: Option<i64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub min_key_size_ec: Option<i64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub require_key_usage: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_chain_depth: Option<i64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub allow_self_signed: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub certificate_policy: Option<CertificatePolicy>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub revocation_policy: Option<serde_json::Value>,
     #[serde(skip_serializing_if = "Option::is_none")]

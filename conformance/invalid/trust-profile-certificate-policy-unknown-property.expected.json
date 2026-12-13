@@ -1,0 +1,6 @@
+{
+  "error_type": "ADDITIONAL_PROPERTY",
+  "field_path": "/certificate_policy/skip_signature_verification",
+  "pointer": "/certificate_policy/skip_signature_verification",
+  "spec_reference": "protocol/trust-profile/SPECIFICATION.md#certificate-validation"
+}

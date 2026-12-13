@@ -1,0 +1,6 @@
+{
+  "error_type": "ENUM_MISMATCH",
+  "field_path": "/certificate_policy/trust_anchor_validity",
+  "pointer": "/certificate_policy/trust_anchor_validity",
+  "spec_reference": "protocol/trust-profile/SPECIFICATION.md#certificate-validation"
+}

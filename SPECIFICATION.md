@@ -379,6 +379,12 @@ A Trust Profile defines **who is trusted** and **how cryptographic validation oc
 | `trust_purposes` | TrustPurpose[] | No | Explicit roles for this profile; absent preserves credential-issuer semantics |
 | `trust_sources` | TrustSource[] | Yes | One or more trust anchors |
 | `allowed_algorithms` | Algorithm[] | Yes | Accepted cryptographic algorithms |
+| `min_key_size_rsa` | integer | No | Minimum selected RSA key size in bits; default 2048 |
+| `min_key_size_ec` | integer | No | Minimum selected EC/EdDSA curve size in bits; default 256 |
+| `require_key_usage` | boolean | No | Require CA KeyUsage presence; default `true` |
+| `max_chain_depth` | integer | No | Complete selected path length, including its configured anchor; default 5 |
+| `allow_self_signed` | boolean | No | Admit self-issued targets for validation; does not establish trust; default `false` |
+| `certificate_policy` | CertificatePolicy | Conditional | Required for governed X.509 verification; explicit pin and anchor choices |
 | `revocation_profile_id` | UUID | No | Reference to a RevocationProfile |
 | `verification_policy_set_id` | UUID | No | Reference to a Cedar PolicySet (§16) for conditional trust evaluation |
 | `time_policy` | TimePolicy | No | Clock skew, freshness windows |
@@ -437,6 +443,12 @@ Org-scoped DID resolution is fail-closed by default. A verifier MUST NOT accept 
 - A Trust Profile with `compliance_status: SETUP_REQUIRED` MUST NOT be used in an active Flow.
 - A Trust Profile lifecycle status MUST be emitted as one of the canonical lowercase values defined by `schemas/trust-profile.json`.
 - `revocation_profile_id` MUST reference an existing RevocationProfile if present.
+- Governed X.509 verification MUST apply the selected Trust Profile's explicit
+  `certificate_policy` and named certificate controls. Unknown, missing, or
+  unsupported policy must fail closed without a global trust-store fallback.
+  [Trust Profile certificate validation](protocol/trust-profile/SPECIFICATION.md#certificate-validation)
+  defines the normative pin identity, complete-path counting, anchor handling,
+  immutable operation binding, and migration semantics.
 
 ### 5.6 API
 
