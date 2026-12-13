@@ -10,17 +10,31 @@ This project adheres to [Semantic Versioning](VERSIONING.md).
 ## [Unreleased]
 
 ### Added
+- Added named Trust Profile certificate controls (`min_key_size_rsa`,
+  `min_key_size_ec`, `require_key_usage`, `max_chain_depth`, `allow_self_signed`)
+  and a closed, typed `certificate_policy` for anchor validity, anchor
+  constraints, and exact-pin self-signature handling. Added generated bindings,
+  conformance fixtures, and the shared profile-reference binding rules.
 - Added `MachineIdentity` for managed non-human identity and secure-document runtimes, including active-key binding, deployment assignment, credential references, attestation identity, and lifecycle state.
 - Added `MachineAuthenticationPolicy` for proof-of-control, challenge/audience/replay checks, optional attestation appraisal, and machine-authorization policy selection.
 - Added signed `AuthorizationDecisionReceipt` records that bind an authenticated principal and proof to exact opaque external action and resource identifiers without moving domain resources or execution controls into MIP.
 - Added purpose-scoped Trust Profiles, Cedar machine-authorization entities and actions, separate machine-binding evidence, conformance fixtures, minimal examples, entity specifications, and ADR-0001.
 
 ### Changed
+- **[BREAKING for certificate verification]** Governed X.509 verification now
+  requires explicit certificate-policy choices in its selected Trust Profile.
+  Existing DID-only documents remain valid. Certificate consumers must migrate
+  their profiles and pin the actual evaluated profile/material; omission or an
+  unsupported source must fail closed, without an unscoped trust-store fallback.
 - Retired the obsolete Phase 1 schema snapshot checker; CI now collects semantic flow-state and revocation-timing regression checks instead. No schema or generated binding changes.
 - Deployment Profiles may assign managed Machine Identities and reference a Machine Authentication Policy.
 - Wallet compatibility now distinguishes derived requirements from evidence-backed named-wallet interoperability instead of asserting product compatibility from a format/protocol tuple alone.
 
 ### Fixed
+- Corrected the Trust Profile freshness condition so omitting
+  `require_freshness` retains its documented `false` default. Certificate policy
+  now requires its five existing scalar controls explicitly in the schema, as
+  required by the migration contract.
 - Corrected the draft `ICAO_DTC` profile to use the ICAO DTC ASN.1 virtual-component format and PKI model instead of falsely mapping DTC to ISO mDoc, OID4VCI, or Doc 9303 Part 13.
 - Corrected the ICAO MRZ and ePassport mappings: MRZ is no longer modeled as mDoc or cryptographic authentication, DG4 carries iris data, DG7 carries the displayed signature or usual mark, and both profiles remain draft until format-native conformance evidence exists.
 - Updated the AAMVA mDL and EUDI mDL profile evidence levels so reserved mappings do not claim certification or interoperability that the repository cannot prove.
