@@ -6,6 +6,36 @@ services, clients, generated bindings, and fixtures must move together. A
 bounded read-only compatibility path is permitted for persisted legacy values
 and explicitly documented inbound aliases; canonical writers never emit them.
 
+## Governed certificate policy migration
+
+The next coordinated release makes the selected Trust Profile the owner of
+governed X.509 certificate validation. Follow the
+[certificate policy binding and migration contract](../protocol/trust-profile/SPECIFICATION.md#certificate-policy-binding-and-migration)
+when preparing stored profiles and their consumers.
+
+1. Review and populate `min_key_size_rsa`, `min_key_size_ec`,
+   `require_key_usage`, `max_chain_depth`, and `allow_self_signed` for every
+   profile used for governed certificate verification.
+2. Add all three explicit `certificate_policy` choices:
+   `trust_anchor_validity`, `trust_anchor_constraints`, and
+   `direct_pin_self_signature`. Review their meanings against the profile's
+   configured anchors and exact certificate pins; do not infer choices from
+   a presenter's certificate chain.
+3. Preserve explicit disabled trust sources and credential-time presence
+   settings. Confirm that the selected consumer supports every configured
+   control. Unsupported policy must fail explicitly; do not silently replace
+   a stored value with a stricter or weaker setting.
+4. Reject ambiguous legacy fields, emit the canonical top-level
+   representation, and bind successful verification evidence to the exact
+   evaluated profile revision and resolved trust material.
+5. Deploy the protocol bindings, services, clients, migrated profiles, and
+   conformance fixtures together through the coordinated release process.
+
+DID-only profiles remain valid without `certificate_policy`. The portable
+`require_key_usage` field remains boolean; an implementation that supports
+only `true` must reject `false` for its certificate consumer rather than
+changing the public schema or the persisted value.
+
 ## DID-only public issuer migration
 
 The next coordinated release removes signing custody and issuer-profile

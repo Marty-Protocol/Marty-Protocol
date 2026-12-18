@@ -1,0 +1,47 @@
+{
+  "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+  "organization_id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+  "name": "Explicit governed certificate policy",
+  "status": "active",
+  "profile_type": "CUSTOM",
+  "trust_sources": [
+    {
+      "source_type": "TRUST_LIST",
+      "url": "https://trust.example.com/v1/trust-registry/sync",
+      "registry_sync": {
+        "protocol": "MARTY_TRUST_REGISTRY_SYNC_V1",
+        "refresh_interval_hours": 24
+      }
+    },
+    {
+      "source_type": "PINNED_ISSUER",
+      "issuer_did": "did:web:conformance.example.com",
+      "organization_id": "org-conformance",
+      "verification_method_ids": [
+        "did:web:conformance.example.com#cred-issuer-conformance-es256"
+      ],
+      "did_resolution": {
+        "resolver_type": "ORGANIZATION_REGISTRY",
+        "allow_public_fallback": false,
+        "cache_ttl_seconds": 300
+      }
+    }
+  ],
+  "allowed_algorithms": [
+    "ES256"
+  ],
+  "supported_formats": [
+    "SD_JWT_VC"
+  ],
+  "compliance_status": "COMPLIANT",
+  "created_at": "2026-01-01T00:00:00Z",
+  "min_key_size_rsa": 2048,
+  "min_key_size_ec": 256,
+  "require_key_usage": true,
+  "max_chain_depth": 5,
+  "allow_self_signed": false,
+  "certificate_policy": {
+    "trust_anchor_validity": "ALWAYS",
+    "trust_anchor_constraints": "ALWAYS"
+  }
+}
